@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { birthdayConfig } from './data/birthdayConfig';
 import { useBirthdayAudio } from './hooks/useBirthdayAudio';
-import { useCountdown } from './hooks/useCountdown';
 import { AmbientEffects } from './components/AmbientEffects';
 import { TopMusicPill } from './components/TopMusicPill';
 import { SealedEnvelope } from './components/SealedEnvelope';
@@ -21,10 +20,10 @@ type Stage = 'envelope' | 'bloom' | 'wish' | 'loading' | 'meadow';
 
 export function App() {
   const audio = useBirthdayAudio();
-  const countdown = useCountdown(birthdayConfig.birthdayDateISO);
 
   const [stage, setStage] = useState<Stage>('envelope');
   const [activeModal, setActiveModal] = useState<ModalId | null>(null);
+  const isModalOpen = activeModal !== null;
 
   const handleOpenEnvelope = () => {
     audio.startIfIdle();
@@ -39,7 +38,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-[100dvh] w-full overflow-x-hidden text-[#3D1D2E]">
-        <AmbientEffects />
+        <AmbientEffects paused={isModalOpen} />
         <TopMusicPill isPlaying={audio.isPlaying} onToggle={audio.toggle} />
 
         <AnimatePresence mode="wait">
@@ -98,16 +97,16 @@ export function App() {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="relative min-h-[100dvh] w-full"
             >
-              <PixelMeadowScene />
+              <PixelMeadowScene paused={isModalOpen} />
 
               <main className="relative z-10 flex min-h-[100dvh] w-full flex-col items-center justify-between">
                 <div className="flex w-full flex-1 flex-col items-center justify-center gap-6 pb-4 sm:gap-8">
-                  <BirthdayBanner countdown={countdown} />
+                  <BirthdayBanner />
                   <AppIconDock onOpenModal={(id) => setActiveModal(id)} />
                 </div>
 
                 <footer className="relative z-10 w-full px-14 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] text-center">
-                  <p className="inline-block rounded-full border border-[#7A2E4D]/25 bg-[#FFFDF9]/85 px-3.5 py-1 text-xs leading-[1.7] font-medium text-[#7D5266] shadow-xs backdrop-blur-xs">
+                  <p className="inline-block rounded-full border border-[#7A2E4D]/25 bg-[#FFFDF9]/95 px-3.5 py-1 text-xs leading-[1.7] font-medium text-[#7D5266] shadow-xs">
                     For {birthdayConfig.recipientName} 💖 • {birthdayConfig.dateBadge}
                   </p>
                 </footer>
@@ -120,7 +119,7 @@ export function App() {
                 title="មើលម្តងទៀត"
                 whileHover={{ scale: 1.08, rotate: 12 }}
                 whileTap={{ scale: 0.94 }}
-                className="fixed right-3 bottom-3 z-30 flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border-2 border-[#7A2E4D]/70 bg-[#FFFDF9]/90 text-lg shadow-[3px_3px_0px_#7A2E4D] backdrop-blur-sm transition-colors hover:bg-[#FFE4EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC4899]"
+                className="fixed right-3 bottom-3 z-30 flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border-2 border-[#7A2E4D]/70 bg-[#FFFDF9]/95 text-lg shadow-[3px_3px_0px_#7A2E4D] transition-colors hover:bg-[#FFE4EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC4899]"
               >
                 <span aria-hidden="true">🌸</span>
               </motion.button>

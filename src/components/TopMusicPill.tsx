@@ -24,7 +24,7 @@ export function TopMusicPill({ isPlaying, onToggle }: TopMusicPillProps): JSX.El
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         whileTap={{ scale: 0.95 }}
-        className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#7A2E4D]/30 bg-white/80 px-4 py-1.5 text-[13px] font-medium leading-[1.7] whitespace-nowrap text-[#3D1D2E] shadow-sm backdrop-blur-md transition-colors hover:bg-[#FFFDF9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC4899] sm:min-h-[40px] sm:text-sm"
+        className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-[#7A2E4D]/30 bg-[#FFFDF9]/95 px-4 py-1.5 text-[13px] font-medium leading-[1.7] whitespace-nowrap text-[#3D1D2E] shadow-sm transition-colors hover:bg-[#FFE4EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC4899] sm:min-h-[40px] sm:text-sm"
       >
         {isPlaying ? (
           <span

@@ -1,18 +1,36 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { birthdayConfig } from '../data/birthdayConfig';
-import type { CountdownState } from '../hooks/useCountdown';
+import { useCountdown } from '../hooks/useCountdown';
 import { padKhmerNumber, toKhmerDigits } from '../utils/khmer';
 
-interface BirthdayBannerProps {
-  countdown: CountdownState;
-}
+function CountdownBadge() {
+  const countdown = useCountdown(birthdayConfig.birthdayDateISO);
 
-export function BirthdayBanner({ countdown }: BirthdayBannerProps) {
+  if (countdown.isBirthdayReached) {
+    return null;
+  }
+
   const daysKh = toKhmerDigits(countdown.days);
   const hoursKh = padKhmerNumber(countdown.hours);
   const minutesKh = padKhmerNumber(countdown.minutes);
   const secondsKh = padKhmerNumber(countdown.seconds);
 
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 22, delay: 0.38 }}
+      className="pointer-events-none mt-2.5 inline-flex max-w-full items-center justify-center rounded-full border border-[#7A2E4D]/35 bg-[#FFFDF9]/92 px-3.5 py-1 text-xs leading-[1.7] font-semibold text-[#7D5266] shadow-sm tabular-nums"
+    >
+      <span>
+        នៅសល់ {daysKh} ថ្ងៃ · {hoursKh}:{minutesKh}:{secondsKh}
+      </span>
+    </motion.div>
+  );
+}
+
+export const BirthdayBanner = memo(function BirthdayBanner() {
   return (
     <header className="relative z-10 flex w-full max-w-xl flex-col items-center px-4 pt-16 text-center sm:pt-20">
       {/* Top Khmer ribbon banner */}
@@ -52,7 +70,7 @@ export function BirthdayBanner({ countdown }: BirthdayBannerProps) {
         initial={{ opacity: 0, y: -20, scale: 0.88 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 280, damping: 18, delay: 0.16 }}
-        className="mt-3 max-w-full rounded-2xl border-2 border-[#7A2E4D] bg-[#FFE4EC]/95 px-5 py-2.5 shadow-[5px_5px_0px_#7A2E4D] backdrop-blur-sm sm:px-7 sm:py-3"
+        className="mt-3 max-w-full rounded-2xl border-2 border-[#7A2E4D] bg-[#FFE4EC]/96 px-5 py-2.5 shadow-[5px_5px_0px_#7A2E4D] sm:px-7 sm:py-3"
       >
         <h1 className="flex flex-wrap items-center justify-center gap-x-2 text-[1.95rem] leading-[1.35] font-normal min-[390px]:text-[2.2rem] sm:text-5xl">
           <span className="font-script name-shimmer px-0.5 py-1 drop-shadow-[0_1px_0_rgba(255,253,249,0.9)]">
@@ -74,19 +92,8 @@ export function BirthdayBanner({ countdown }: BirthdayBannerProps) {
         <span>{birthdayConfig.dateBadge}</span>
       </motion.div>
 
-      {/* Compact discreet countdown pill (only before birthday) */}
-      {!countdown.isBirthdayReached && (
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 22, delay: 0.38 }}
-          className="pointer-events-none mt-2.5 inline-flex max-w-full items-center justify-center rounded-full border border-[#7A2E4D]/35 bg-[#FFFDF9]/85 px-3.5 py-1 text-xs leading-[1.7] font-semibold text-[#7D5266] shadow-sm backdrop-blur-sm tabular-nums"
-        >
-          <span>
-            នៅសល់ {daysKh} ថ្ងៃ · {hoursKh}:{minutesKh}:{secondsKh}
-          </span>
-        </motion.div>
-      )}
+      {/* Isolated 1s countdown badge so parent tree never re-renders each tick */}
+      <CountdownBadge />
     </header>
   );
-}
+});

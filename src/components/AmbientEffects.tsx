@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type JSX } from 'react';
+import { memo, useEffect, useRef, useState, type CSSProperties, type JSX } from 'react';
 
 interface FloatingParticle {
   id: number;
@@ -22,26 +22,25 @@ interface TapBurstItem {
 }
 
 const AMBIENT_PARTICLES: FloatingParticle[] = [
-  { id: 1, emoji: '💖', left: '4%', size: '20px', duration: '18s', delay: '-2s', sway: '18px', opacity: 0.46 },
-  { id: 2, emoji: '🌸', left: '12%', size: '22px', duration: '21s', delay: '-9s', sway: '-20px', opacity: 0.48 },
-  { id: 3, emoji: '✨', left: '21%', size: '16px', duration: '15s', delay: '-5s', sway: '14px', opacity: 0.56 },
-  { id: 4, emoji: '🎀', left: '30%', size: '20px', duration: '23s', delay: '-14s', sway: '-16px', opacity: 0.34 },
-  { id: 5, emoji: '🎂', left: '39%', size: '22px', duration: '25s', delay: '-7s', sway: '20px', opacity: 0.27 },
-  { id: 6, emoji: '💖', left: '49%', size: '18px', duration: '19s', delay: '-12s', sway: '-18px', opacity: 0.44 },
-  { id: 7, emoji: '🌸', left: '58%', size: '20px', duration: '20s', delay: '-3s', sway: '20px', opacity: 0.48 },
-  { id: 8, emoji: '✨', left: '67%', size: '17px', duration: '16s', delay: '-10s', sway: '-14px', opacity: 0.58 },
-  { id: 9, emoji: '🎀', left: '76%', size: '20px', duration: '22s', delay: '-6s', sway: '-18px', opacity: 0.36 },
-  { id: 10, emoji: '🎂', left: '84%', size: '21px', duration: '24s', delay: '-16s', sway: '16px', opacity: 0.25 },
-  { id: 11, emoji: '💖', left: '92%', size: '17px', duration: '17s', delay: '-13s', sway: '-14px', opacity: 0.42 },
-  { id: 12, emoji: '🌸', left: '17%', size: '18px', duration: '22s', delay: '-18s', sway: '15px', opacity: 0.4 },
-  { id: 13, emoji: '✨', left: '62%', size: '15px', duration: '18s', delay: '-11s', sway: '-12px', opacity: 0.52 },
-  { id: 14, emoji: '💖', left: '80%', size: '15px', duration: '20s', delay: '-4s', sway: '14px', opacity: 0.38 },
+  { id: 1, emoji: '💖', left: '6%', size: '20px', duration: '18s', delay: '-2s', sway: '18px', opacity: 0.46 },
+  { id: 2, emoji: '🌸', left: '20%', size: '22px', duration: '21s', delay: '-9s', sway: '-20px', opacity: 0.48 },
+  { id: 3, emoji: '✨', left: '34%', size: '16px', duration: '16s', delay: '-5s', sway: '14px', opacity: 0.56 },
+  { id: 4, emoji: '🎀', left: '50%', size: '20px', duration: '23s', delay: '-14s', sway: '-16px', opacity: 0.36 },
+  { id: 5, emoji: '🎂', left: '65%', size: '22px', duration: '25s', delay: '-7s', sway: '18px', opacity: 0.28 },
+  { id: 6, emoji: '🌸', left: '80%', size: '20px', duration: '20s', delay: '-12s', sway: '-18px', opacity: 0.46 },
+  { id: 7, emoji: '💖', left: '92%', size: '18px', duration: '19s', delay: '-4s', sway: '-14px', opacity: 0.44 },
 ];
 
 const TAP_EMOJIS = ['💖', '✨', '🌸'];
 const MAX_BURST_ITEMS = 20;
 
-export function AmbientEffects(): JSX.Element {
+export interface AmbientEffectsProps {
+  paused?: boolean;
+}
+
+export const AmbientEffects = memo(function AmbientEffects({
+  paused = false,
+}: AmbientEffectsProps): JSX.Element {
   const [bursts, setBursts] = useState<TapBurstItem[]>([]);
   const idCounterRef = useRef(0);
   const timersRef = useRef<Set<number>>(new Set());
@@ -89,14 +88,32 @@ export function AmbientEffects(): JSX.Element {
 
   return (
     <>
-      {/* Ambient pastel blurred glow blobs + gently drifting emojis */}
+      {/* Static zero-blur radial glow blobs + 7 softly drifting emojis */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+        className={`pointer-events-none fixed inset-0 z-0 overflow-hidden${paused ? ' perf-paused' : ''}`}
       >
-        <div className="ambient-blob-a absolute -top-24 -left-16 h-72 w-72 rounded-full bg-[#F9A8D4]/45 blur-3xl motion-reduce:animate-none sm:h-96 sm:w-96" />
-        <div className="ambient-blob-b absolute top-[32%] -right-24 h-80 w-80 rounded-full bg-[#FDA4AF]/35 blur-3xl motion-reduce:animate-none sm:h-[26rem] sm:w-[26rem]" />
-        <div className="ambient-blob-c absolute -bottom-24 left-[16%] h-72 w-72 rounded-full bg-[#FFE4EC]/80 blur-3xl motion-reduce:animate-none sm:h-96 sm:w-96" />
+        <div
+          className="absolute -top-28 -left-24 h-80 w-80 rounded-full sm:h-[28rem] sm:w-[28rem]"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(249,168,212,0.38) 0%, rgba(249,168,212,0.14) 48%, rgba(249,168,212,0) 74%)',
+          }}
+        />
+        <div
+          className="absolute top-[28%] -right-28 h-80 w-80 rounded-full sm:h-[28rem] sm:w-[28rem]"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(253,164,175,0.32) 0%, rgba(253,164,175,0.12) 48%, rgba(253,164,175,0) 74%)',
+          }}
+        />
+        <div
+          className="absolute -bottom-28 left-[12%] h-80 w-80 rounded-full sm:h-[26rem] sm:w-[26rem]"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,228,236,0.75) 0%, rgba(255,228,236,0.28) 50%, rgba(255,228,236,0) 76%)',
+          }}
+        />
 
         {AMBIENT_PARTICLES.map((particle) => {
           const style = {
@@ -143,4 +160,4 @@ export function AmbientEffects(): JSX.Element {
       </div>
     </>
   );
-}
+});

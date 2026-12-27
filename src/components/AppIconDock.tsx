@@ -236,7 +236,7 @@ export function AppIconDock({ onOpenModal }: AppIconDockProps) {
           }}
           whileHover={{ y: -4, scale: 1.04 }}
           whileTap={{ scale: 0.94, y: 2 }}
-          className="group relative flex min-h-[108px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-[#7A2E4D] bg-[#FFFDF9]/95 p-3 shadow-[4px_4px_0px_#7A2E4D] backdrop-blur-sm transition-colors hover:bg-[#FFF5F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC4899] sm:min-h-[122px]"
+          className="group relative flex min-h-[108px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-[#7A2E4D] bg-[#FFFDF9]/95 p-3 shadow-[4px_4px_0px_#7A2E4D] transition-colors hover:bg-[#FFF5F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC4899] sm:min-h-[122px]"
         >
           {/* Cute tiny pastel corner dot */}
           <span

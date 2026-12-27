@@ -62,7 +62,7 @@ export function SealedEnvelope({ onOpen }: SealedEnvelopeProps): JSX.Element {
       {/* Subtle dreamy glow halo behind envelope */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#FFE4EC] via-[#FFF5F7]/70 to-transparent blur-2xl sm:h-96 sm:w-96"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#FFE4EC] via-[#FFF5F7]/70 to-transparent sm:h-[26rem] sm:w-[26rem]"
       />
 
       <motion.div
@@ -364,7 +364,7 @@ export function SealedEnvelope({ onOpen }: SealedEnvelopeProps): JSX.Element {
               ? { duration: 0.25 }
               : { duration: 2.1, repeat: Infinity, ease: 'easeInOut' }
           }
-          className="mt-6 min-h-[44px] cursor-pointer rounded-full border border-[#7A2E4D]/25 bg-[#FFFDF9]/85 px-6 py-2 text-base font-semibold leading-[1.7] text-[#7A2E4D] shadow-sm backdrop-blur-sm transition-colors hover:bg-[#FFE4EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC4899] disabled:cursor-default"
+          className="mt-6 min-h-[44px] cursor-pointer rounded-full border border-[#7A2E4D]/25 bg-[#FFFDF9]/95 px-6 py-2 text-base font-semibold leading-[1.7] text-[#7A2E4D] shadow-sm transition-colors hover:bg-[#FFE4EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EC4899] disabled:cursor-default"
         >
           ចុចដើម្បីបើក 💌
         </motion.button>

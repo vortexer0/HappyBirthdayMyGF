@@ -50,7 +50,7 @@ export function RetroWindow({
       {isOpen ? (
         <motion.div
           key="retro-window-backdrop"
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#3D1D2E]/40 p-3 backdrop-blur-sm sm:p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#3D1D2E]/50 p-3 sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

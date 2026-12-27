@@ -96,7 +96,7 @@ export function PhotoLightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[75] flex h-[100dvh] w-full flex-col bg-[#2A101E]/95 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] text-white backdrop-blur-md"
+          className="fixed inset-0 z-[75] flex h-[100dvh] w-full flex-col bg-[#2A101E]/96 pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] text-white"
           onClick={onClose}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
@@ -106,7 +106,7 @@ export function PhotoLightbox({
             className="flex min-h-[60px] shrink-0 items-center justify-between px-4 sm:px-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="inline-flex min-h-[38px] items-center rounded-full border border-pink-200/35 bg-white/15 px-3.5 py-1 text-sm leading-[1.6] font-semibold text-white tabular-nums backdrop-blur-sm">
+            <div className="inline-flex min-h-[38px] items-center rounded-full border border-pink-200/35 bg-white/15 px-3.5 py-1 text-sm leading-[1.6] font-semibold text-white tabular-nums">
               {activeIndex + 1} / {total}{' '}
               <span aria-hidden="true" className="ml-1">
                 💖
@@ -143,6 +143,7 @@ export function PhotoLightbox({
               src={currentPhoto.src}
               alt={currentPhoto.alt}
               draggable={false}
+              decoding="async"
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ type: 'spring', stiffness: 320, damping: 26 }}

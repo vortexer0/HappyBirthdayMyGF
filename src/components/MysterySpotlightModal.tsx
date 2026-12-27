@@ -1,5 +1,5 @@
 import type React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { birthdayConfig } from '../data/birthdayConfig';
 import { fireBigCakeConfetti } from '../utils/confetti';
 import { RetroWindow } from './RetroWindow';
@@ -18,7 +18,6 @@ export function MysterySpotlightModal({
   isOpen: boolean;
   onClose: () => void;
 }): React.JSX.Element {
-  const prefersReducedMotion = useReducedMotion();
   const highlightPhoto =
     birthdayConfig.photos[birthdayConfig.highlightPhotoIndex] ??
     birthdayConfig.photos[0];
@@ -39,43 +38,34 @@ export function MysterySpotlightModal({
         {topTraits.length > 0 ? (
           <div className="flex w-full max-w-[320px] flex-wrap items-center justify-center gap-1.5 pt-0.5">
             {topTraits.map((trait, index) => (
-              <motion.span
+              <span
                 key={`top-${trait}-${index}`}
                 className={`inline-flex items-center rounded-full border-2 border-[#7A2E4D] px-2.5 py-0.5 text-[12px] font-semibold leading-[1.6] shadow-[2px_2px_0px_rgba(122,46,77,0.22)] ${
                   PILL_STYLES[index % PILL_STYLES.length]
                 }`}
-                animate={
-                  prefersReducedMotion
-                    ? undefined
-                    : { y: [0, index % 2 === 0 ? -4 : 4, 0] }
-                }
-                transition={{
-                  duration: 3 + index * 0.45,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: index * 0.25,
-                }}
               >
                 {trait}
-              </motion.span>
+              </span>
             ))}
           </div>
         ) : null}
 
         {/* Spotlight circular frame with party hat & gentle orbiting ring */}
         <div className="relative flex h-[196px] w-[204px] items-center justify-center pt-5 sm:h-[212px] sm:w-[220px]">
-          {/* Soft blush aura glow */}
+          {/* Soft blush aura glow (zero blur filter) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-3 rounded-full bg-gradient-to-tr from-[#F9A8D4]/45 via-[#FFE4EC]/60 to-[#FDE68A]/35 blur-md"
+            className="pointer-events-none absolute inset-0 rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(249,168,212,0.52) 0%, rgba(255,228,236,0.42) 48%, rgba(253,230,138,0) 74%)',
+            }}
           />
 
-          {/* Orbiting dashed ring with tiny heart/sparkle beads */}
-          <motion.div
+          {/* Orbiting dashed ring with tiny heart/sparkle beads (CSS GPU animation) */}
+          <div
             aria-hidden="true"
-            className="pointer-events-none absolute h-[176px] w-[176px] rounded-full border-2 border-dashed border-[#EC4899]/40 sm:h-[192px] sm:w-[192px]"
-            animate={prefersReducedMotion ? undefined : { rotate: 360 }}
-            transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
+            className="orbit-spin pointer-events-none absolute h-[176px] w-[176px] rounded-full border-2 border-dashed border-[#EC4899]/40 sm:h-[192px] sm:w-[192px]"
           >
             <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-sm leading-none">
               💖
@@ -89,23 +79,16 @@ export function MysterySpotlightModal({
             <span className="absolute -right-2.5 top-1/2 -translate-y-1/2 text-xs leading-none">
               ⭐
             </span>
-          </motion.div>
+          </div>
 
           {/* Circular portrait + tilted pixel party hat */}
           <div className="relative">
-            {/* Tilted pixel party hat SVG */}
+            {/* Tilted pixel party hat SVG (CSS GPU wobble) */}
             <div className="pointer-events-none absolute -top-9 left-1/2 z-10 h-14 w-14 -translate-x-[46%]">
-              <motion.svg
+              <svg
                 viewBox="0 0 64 64"
                 aria-hidden="true"
-                className="h-full w-full origin-bottom"
-                initial={{ rotate: -14 }}
-                animate={
-                  prefersReducedMotion
-                    ? { rotate: -14 }
-                    : { rotate: [-14, -8, -14] }
-                }
-                transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+                className="hat-wobble h-full w-full origin-bottom"
                 shapeRendering="crispEdges"
               >
                 {/* Pom-pom */}
@@ -136,7 +119,7 @@ export function MysterySpotlightModal({
                 <rect x="48" y="30" width="2" height="6" fill="#7A2E4D" />
                 <rect x="10" y="36" width="2" height="6" fill="#7A2E4D" />
                 <rect x="52" y="36" width="2" height="6" fill="#7A2E4D" />
-              </motion.svg>
+              </svg>
             </div>
 
             {/* Circular portrait frame */}
@@ -158,25 +141,14 @@ export function MysterySpotlightModal({
         {bottomTraits.length > 0 ? (
           <div className="flex w-full max-w-[320px] flex-wrap items-center justify-center gap-1.5">
             {bottomTraits.map((trait, index) => (
-              <motion.span
+              <span
                 key={`bottom-${trait}-${index}`}
                 className={`inline-flex items-center rounded-full border-2 border-[#7A2E4D] px-2.5 py-0.5 text-[12px] font-semibold leading-[1.6] shadow-[2px_2px_0px_rgba(122,46,77,0.22)] ${
                   PILL_STYLES[(index + 1) % PILL_STYLES.length]
                 }`}
-                animate={
-                  prefersReducedMotion
-                    ? undefined
-                    : { y: [0, index % 2 === 0 ? 3.5 : -3.5, 0] }
-                }
-                transition={{
-                  duration: 2.8 + (index % 3) * 0.4,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: index * 0.2,
-                }}
               >
                 {trait}
-              </motion.span>
+              </span>
             ))}
           </div>
         ) : null}

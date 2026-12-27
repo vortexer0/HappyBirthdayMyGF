@@ -33,7 +33,6 @@
     min-height: 100vh;
     min-height: 100dvh;
     background: linear-gradient(180deg, #FFF5F7 0%, #FFE4EC 52%, #FFFDF9 100%);
-    background-attachment: fixed;
     color: #3D1D2E;
     line-height: 1.75;
     overflow-x: hidden;
@@ -60,6 +59,11 @@
   box-shadow: 6px 6px 0 #7A2E4D;
 }
 
+.perf-paused,
+.perf-paused * {
+  animation-play-state: paused !important;
+}
+
 /* Shimmer gradient text for Noch SreyPhatt display name */
 @keyframes name-shimmer {
   0% {
@@ -80,49 +84,6 @@
   background-clip: text;
   color: transparent;
   animation: name-shimmer 5.5s ease-in-out infinite;
-}
-
-/* Gentle drifting ambient pastel pink blobs */
-@keyframes blob-drift-a {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(28px, -24px, 0) scale(1.08);
-  }
-}
-
-@keyframes blob-drift-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-32px, 22px, 0) scale(1.06);
-  }
-}
-
-@keyframes blob-drift-c {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(20px, 26px, 0) scale(0.95);
-  }
-}
-
-.ambient-blob-a {
-  animation: blob-drift-a 16s ease-in-out infinite;
-}
-
-.ambient-blob-b {
-  animation: blob-drift-b 20s ease-in-out infinite;
-}
-
-.ambient-blob-c {
-  animation: blob-drift-c 18s ease-in-out infinite;
 }
 
 /* Smooth upward floating emojis with gentle horizontal sway */
@@ -248,6 +209,69 @@
   animation: cloud-drift 42s linear infinite;
 }
 
+/* GPU compositor-only meadow clouds */
+@keyframes meadow-cloud-ltr {
+  0% {
+    transform: translate3d(-18vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(110vw, 0, 0);
+  }
+}
+
+.meadow-cloud-ltr {
+  will-change: transform;
+  animation: meadow-cloud-ltr linear infinite;
+}
+
+@keyframes meadow-cloud-rtl {
+  0% {
+    transform: translate3d(110vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-18vw, 0, 0);
+  }
+}
+
+.meadow-cloud-rtl {
+  will-change: transform;
+  animation: meadow-cloud-rtl linear infinite;
+}
+
+/* Twinkling pixel star */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.star-twinkle {
+  will-change: transform, opacity;
+  animation: star-twinkle ease-in-out infinite;
+}
+
+/* Party hat gentle wobble */
+@keyframes hat-wobble {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+.hat-wobble {
+  will-change: transform;
+  animation: hat-wobble 3.2s ease-in-out infinite;
+}
+
 /* Gentle floating pastel balloon bob */
 @keyframes balloon-bob {
   0%,
@@ -326,15 +350,16 @@
   }
 
   .name-shimmer,
-  .ambient-blob-a,
-  .ambient-blob-b,
-  .ambient-blob-c,
   .floating-emoji,
   .tap-emoji,
   .spin-slow,
   .orbit-spin,
   .heart-blink,
   .cloud-drift,
+  .meadow-cloud-ltr,
+  .meadow-cloud-rtl,
+  .star-twinkle,
+  .hat-wobble,
   .balloon-bob,
   .candle-flame,
   .pulse-soft {

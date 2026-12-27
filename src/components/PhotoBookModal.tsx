@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -130,11 +130,12 @@ function ActivePolaroid({
           width={photo.width}
           height={photo.height}
           draggable={false}
+          decoding="async"
           className="pointer-events-none h-full w-full select-none object-contain"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-2 bottom-2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#7A2E4D]/35 bg-[#FFFDF9]/90 text-[#EC4899] shadow-sm backdrop-blur-sm"
+          className="pointer-events-none absolute right-2 bottom-2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#7A2E4D]/35 bg-[#FFFDF9]/95 text-[#EC4899] shadow-sm"
         >
           <Expand className="h-3.5 w-3.5" strokeWidth={2.2} />
         </span>
@@ -178,6 +179,20 @@ export function PhotoBookModal({ isOpen, onClose }: PhotoBookModalProps) {
   const peekPhotoOne = photos[(currentIndex + 1) % total];
   const peekPhotoTwo = photos[(currentIndex + 2) % total];
 
+  useEffect(() => {
+    if (!isOpen || total === 0) return;
+
+    const nextSrc = photos[(currentIndex + 1) % total]?.src;
+    const prevSrc = photos[(currentIndex - 1 + total) % total]?.src;
+
+    [nextSrc, prevSrc].forEach((src) => {
+      if (!src) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  }, [isOpen, currentIndex, photos, total]);
+
   return (
     <>
       <RetroWindow
@@ -203,6 +218,7 @@ export function PhotoBookModal({ isOpen, onClose }: PhotoBookModalProps) {
                   src={peekPhotoTwo.src}
                   alt=""
                   draggable={false}
+                  decoding="async"
                   className="h-full w-full object-contain opacity-40"
                 />
               </div>
@@ -219,6 +235,7 @@ export function PhotoBookModal({ isOpen, onClose }: PhotoBookModalProps) {
                   src={peekPhotoOne.src}
                   alt=""
                   draggable={false}
+                  decoding="async"
                   className="h-full w-full object-contain opacity-70"
                 />
               </div>

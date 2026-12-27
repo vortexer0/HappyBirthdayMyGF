@@ -35,7 +35,7 @@ const PALETTES: Array<{ petal: string; inner: string; center: string }> = [
 
 const KINDS: FlowerKind[] = ['rose', 'sakura', 'daisy', 'peony'];
 
-// Generate 48 lush, evenly layered blooms covering the entire viewport (3 rings + corners + center bouquet)
+// Generate 28 lush, larger (~1.18x) blooms covering the entire viewport smoothly at 60fps
 function buildBlooms(): BloomSpec[] {
   const blooms: BloomSpec[] = [];
   let id = 0;
@@ -68,80 +68,76 @@ function buildBlooms(): BloomSpec[] {
     });
   };
 
-  // Ring 1: Outer lush frame (18 blooms covering all edges & corners)
-  const outerCount = 18;
+  // Ring 1: Outer lush frame (10 larger blooms covering edges & sides)
+  const outerCount = 10;
   for (let i = 0; i < outerCount; i += 1) {
-    const angle = (i / outerCount) * Math.PI * 2 + 0.14;
-    const rx = i % 2 === 0 ? 50 : 44;
-    const ry = i % 2 === 0 ? 48 : 42;
+    const angle = (i / outerCount) * Math.PI * 2 + 0.16;
+    const rx = i % 2 === 0 ? 49 : 43;
+    const ry = i % 2 === 0 ? 47 : 41;
     const x = 50 + Math.cos(angle) * rx;
     const y = 50 + Math.sin(angle) * ry;
     pushBloom(
       x,
       y,
-      i % 3 === 0 ? 112 : 96,
-      0.08 + (i % 6) * 0.055,
+      i % 2 === 0 ? 132 : 114,
+      0.06 + (i % 5) * 0.055,
       1,
       i,
       i + 1,
-      (i * 47) % 360,
+      (i * 53) % 360,
       i % 2 === 0,
     );
   }
 
-  // Ring 2: Mid dense colorful carpet (16 blooms)
-  const midCount = 16;
+  // Ring 2: Mid colorful carpet (8 blooms)
+  const midCount = 8;
   for (let i = 0; i < midCount; i += 1) {
-    const angle = (i / midCount) * Math.PI * 2 + 0.28;
-    const rx = i % 2 === 0 ? 33 : 27;
-    const ry = i % 2 === 0 ? 31 : 25;
+    const angle = (i / midCount) * Math.PI * 2 + 0.36;
+    const rx = i % 2 === 0 ? 32 : 27;
+    const ry = i % 2 === 0 ? 30 : 25;
     const x = 50 + Math.cos(angle) * rx;
     const y = 50 + Math.sin(angle) * ry;
     pushBloom(
       x,
       y,
-      i % 2 === 0 ? 92 : 78,
-      0.18 + (i % 5) * 0.055,
+      i % 2 === 0 ? 110 : 96,
+      0.16 + (i % 4) * 0.055,
       2,
       i + 2,
       i,
-      (i * 63) % 360,
-      i % 3 === 0,
+      (i * 67) % 360,
+      i % 2 === 1,
     );
   }
 
-  // Extra corner & vertical filler blooms (6 blooms for tall 360x800 phones)
+  // Extra corner filler blooms for tall 360x800 phones (4 blooms)
   const fillers: Array<[number, number, number]> = [
-    [12, 14, 108],
-    [88, 12, 104],
-    [10, 86, 110],
-    [90, 88, 106],
-    [50, 7, 94],
-    [50, 93, 96],
+    [10, 12, 128],
+    [90, 12, 124],
+    [10, 88, 130],
+    [90, 88, 126],
   ];
   fillers.forEach(([x, y, size], idx) => {
-    pushBloom(x, y, size, 0.22 + idx * 0.05, 1, idx + 4, idx + 2, idx * 55, true);
+    pushBloom(x, y, size, 0.2 + idx * 0.05, 1, idx + 4, idx + 2, idx * 55, true);
   });
 
-  // Ring 3: Sweet centerpiece bouquet cluster (8 hero blooms around center)
+  // Ring 3: Sweet centerpiece bouquet cluster (6 hero blooms)
   const centerCluster: Array<[number, number, number, number, number]> = [
-    [50, 42, 92, 0, 0], // top rose
-    [39, 47, 80, 2, 1], // left coral sakura
-    [61, 47, 82, 4, 2], // right lavender daisy
-    [43, 56, 78, 3, 3], // bottom-left peach peony
-    [57, 56, 78, 1, 0], // bottom-right blush rose
-    [50, 50, 98, 6, 3], // hero center peony
-    [34, 38, 68, 5, 2], // accent cream daisy
-    [66, 38, 68, 0, 1], // accent pink sakura
+    [50, 40, 110, 0, 0], // top rose
+    [37, 48, 96, 2, 1], // left coral sakura
+    [63, 48, 96, 4, 2], // right lavender daisy
+    [42, 58, 92, 3, 3], // bottom-left peach peony
+    [58, 58, 92, 1, 0], // bottom-right blush rose
+    [50, 50, 116, 6, 3], // hero center peony
   ];
   centerCluster.forEach(([x, y, size, pIdx, kIdx], idx) => {
-    pushBloom(x, y, size, 0.34 + idx * 0.045, 3, pIdx, kIdx, idx * 41, idx < 2);
+    pushBloom(x, y, size, 0.3 + idx * 0.045, 3, pIdx, kIdx, idx * 43, idx < 2);
   });
 
   return blooms;
 }
 
-const BLOOMS = buildBlooms(); // 48 flowers total!
+const BLOOMS = buildBlooms(); // 28 flowers total
 
 function FlowerSvg({ kind, petal, inner, center, leaf }: {
   kind: FlowerKind;
@@ -151,7 +147,7 @@ function FlowerSvg({ kind, petal, inner, center, leaf }: {
   leaf?: boolean;
 }) {
   return (
-    <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-[0_4px_10px_rgba(122,46,77,0.16)]" aria-hidden="true">
+    <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
       {leaf && (
         <g>
           <ellipse
@@ -323,7 +319,7 @@ export function FlowerBloomOverlay({ onContinue }: FlowerBloomOverlayProps): JSX
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-0 z-30 flex min-h-[100dvh] w-full items-center justify-center overflow-hidden bg-radial from-[#FFFDF9] via-[#FFE4EC] to-[#FBCFE8]"
     >
-      {/* Lush explosion of 48 layered custom SVG blooms */}
+      {/* Lush explosion of 28 larger layered custom SVG blooms */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {BLOOMS.map((bloom) => {
           const offsetFromCenterX = (50 - bloom.x) * 3.2;
@@ -405,7 +401,7 @@ export function FlowerBloomOverlay({ onContinue }: FlowerBloomOverlayProps): JSX
           className="flex flex-col items-center gap-4"
         >
           {/* Cute bouquet ribbon tag */}
-          <div className="inline-flex flex-col items-center rounded-3xl border-2 border-[#7A2E4D] bg-[#FFFDF9]/92 px-6 py-3.5 shadow-[5px_5px_0px_#7A2E4D] backdrop-blur-sm">
+          <div className="inline-flex flex-col items-center rounded-3xl border-2 border-[#7A2E4D] bg-[#FFFDF9]/96 px-6 py-3.5 shadow-[5px_5px_0px_#7A2E4D]">
             <span className="font-script pb-0.5 text-[28px] leading-[1.35] text-[#EC4899] sm:text-[32px]">
               {birthdayConfig.recipientName}
             </span>

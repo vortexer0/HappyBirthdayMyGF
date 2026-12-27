@@ -1,14 +1,17 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { memo } from 'react';
+
+interface PixelMeadowSceneProps {
+  paused?: boolean;
+}
 
 interface CloudConfig {
   id: string;
   top: string;
   width: number;
   opacity: number;
-  startX: string;
-  endX: string;
-  duration: number;
-  delay: number;
+  directionClass: 'meadow-cloud-ltr' | 'meadow-cloud-rtl';
+  duration: string;
+  delay: string;
   variant: 'wide' | 'puffy' | 'mini';
 }
 
@@ -20,9 +23,8 @@ interface BalloonConfig {
   fill: string;
   shade: string;
   highlight: string;
-  duration: number;
-  delay: number;
-  driftX: number;
+  duration: string;
+  delay: string;
 }
 
 interface StarConfig {
@@ -31,8 +33,8 @@ interface StarConfig {
   top: string;
   size: number;
   color: string;
-  duration: number;
-  delay: number;
+  duration: string;
+  delay: string;
 }
 
 const CLOUDS: CloudConfig[] = [
@@ -41,55 +43,30 @@ const CLOUDS: CloudConfig[] = [
     top: '8%',
     width: 112,
     opacity: 0.92,
-    startX: '-16vw',
-    endX: '108vw',
-    duration: 46,
-    delay: -8,
+    directionClass: 'meadow-cloud-ltr',
+    duration: '46s',
+    delay: '-10s',
     variant: 'wide',
   },
   {
     id: 'cloud-2',
-    top: '18%',
-    width: 84,
-    opacity: 0.85,
-    startX: '108vw',
-    endX: '-18vw',
-    duration: 54,
-    delay: -22,
+    top: '19%',
+    width: 86,
+    opacity: 0.86,
+    directionClass: 'meadow-cloud-rtl',
+    duration: '54s',
+    delay: '-24s',
     variant: 'puffy',
   },
   {
     id: 'cloud-3',
-    top: '29%',
-    width: 68,
+    top: '32%',
+    width: 72,
     opacity: 0.78,
-    startX: '-14vw',
-    endX: '108vw',
-    duration: 60,
-    delay: -35,
+    directionClass: 'meadow-cloud-ltr',
+    duration: '60s',
+    delay: '-38s',
     variant: 'mini',
-  },
-  {
-    id: 'cloud-4',
-    top: '13%',
-    width: 96,
-    opacity: 0.88,
-    startX: '-18vw',
-    endX: '110vw',
-    duration: 52,
-    delay: -39,
-    variant: 'puffy',
-  },
-  {
-    id: 'cloud-5',
-    top: '40%',
-    width: 78,
-    opacity: 0.72,
-    startX: '106vw',
-    endX: '-16vw',
-    duration: 64,
-    delay: -14,
-    variant: 'wide',
   },
 ];
 
@@ -102,69 +79,38 @@ const BALLOONS: BalloonConfig[] = [
     fill: '#F9A8D4',
     shade: '#EC4899',
     highlight: '#FFF5F8',
-    duration: 5.6,
-    delay: 0,
-    driftX: 6,
+    duration: '5.4s',
+    delay: '0s',
   },
   {
     id: 'balloon-peach',
     left: '86%',
-    top: '17%',
+    top: '18%',
     scale: 0.92,
     fill: '#FED7AA',
     shade: '#FB923C',
     highlight: '#FFFBEB',
-    duration: 6.2,
-    delay: -1.6,
-    driftX: -5,
+    duration: '6.1s',
+    delay: '-1.6s',
   },
   {
     id: 'balloon-lavender',
     left: '14%',
     top: '46%',
-    scale: 0.8,
+    scale: 0.82,
     fill: '#E9D5FF',
     shade: '#C084FC',
     highlight: '#FAF5FF',
-    duration: 6.8,
-    delay: -3.1,
-    driftX: 5,
-  },
-  {
-    id: 'balloon-cream',
-    left: '81%',
-    top: '44%',
-    scale: 0.86,
-    fill: '#FEF3C7',
-    shade: '#F59E0B',
-    highlight: '#FFFDF9',
-    duration: 5.9,
-    delay: -2.4,
-    driftX: -6,
-  },
-  {
-    id: 'balloon-rose-sm',
-    left: '92%',
-    top: '33%',
-    scale: 0.68,
-    fill: '#FBCFE8',
-    shade: '#F472B6',
-    highlight: '#FFF5F7',
-    duration: 7.1,
-    delay: -4.2,
-    driftX: -4,
+    duration: '6.6s',
+    delay: '-3s',
   },
 ];
 
 const PIXEL_STARS: StarConfig[] = [
-  { id: 's1', left: '12%', top: '11%', size: 8, color: '#FFFDF9', duration: 2.8, delay: 0 },
-  { id: 's2', left: '28%', top: '7%', size: 6, color: '#FDE68A', duration: 3.4, delay: -0.9 },
-  { id: 's3', left: '46%', top: '14%', size: 8, color: '#FFFDF9', duration: 3.1, delay: -1.8 },
-  { id: 's4', left: '68%', top: '9%', size: 6, color: '#F9A8D4', duration: 2.6, delay: -0.4 },
-  { id: 's5', left: '78%', top: '19%', size: 8, color: '#FFFDF9', duration: 3.5, delay: -2.2 },
-  { id: 's6', left: '91%', top: '10%', size: 6, color: '#FDE68A', duration: 2.9, delay: -1.3 },
-  { id: 's7', left: '22%', top: '34%', size: 6, color: '#F9A8D4', duration: 3.7, delay: -0.7 },
-  { id: 's8', left: '73%', top: '31%', size: 6, color: '#E9D5FF', duration: 3.2, delay: -1.9 },
+  { id: 's1', left: '14%', top: '11%', size: 8, color: '#FFFDF9', duration: '2.9s', delay: '0s' },
+  { id: 's2', left: '46%', top: '13%', size: 8, color: '#FFFDF9', duration: '3.2s', delay: '-1.4s' },
+  { id: 's3', left: '72%', top: '9%', size: 6, color: '#FDE68A', duration: '2.7s', delay: '-0.6s' },
+  { id: 's4', left: '89%', top: '28%', size: 6, color: '#F9A8D4', duration: '3.5s', delay: '-2.1s' },
 ];
 
 interface TreeSpec {
@@ -394,48 +340,39 @@ function PixelPineTree({ tree }: { tree: TreeSpec }) {
   );
 }
 
-export function PixelMeadowScene() {
-  const prefersReducedMotion = useReducedMotion();
-
+export const PixelMeadowScene = memo(function PixelMeadowScene({
+  paused = false,
+}: PixelMeadowSceneProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden select-none${paused ? ' perf-paused' : ''}`}
       style={{
         background:
           'linear-gradient(180deg, #FFF5F7 0%, #FFE4EC 48%, #FFD6E6 82%, #FFEAF2 100%)',
       }}
     >
-      {/* Subtle soft glow behind upper banner */}
+      {/* Pure radial-gradient soft glow behind upper banner (zero blur filter) */}
       <div
-        className="absolute top-[6%] left-1/2 h-[340px] w-[340px] -translate-x-1/2 rounded-full blur-3xl sm:h-[460px] sm:w-[460px]"
+        className="absolute top-[2%] left-1/2 h-[380px] w-[380px] -translate-x-1/2 rounded-full sm:h-[500px] sm:w-[500px]"
         style={{
           background:
-            'radial-gradient(circle, rgba(255,253,249,0.85) 0%, rgba(255,228,236,0.35) 55%, rgba(255,214,230,0) 75%)',
+            'radial-gradient(circle, rgba(255,253,249,0.8) 0%, rgba(255,228,236,0.32) 48%, rgba(255,214,230,0) 74%)',
         }}
       />
 
-      {/* Twinkling tiny pixel stars / sparkles */}
+      {/* Twinkling tiny pixel stars (GPU compositor CSS animation) */}
       {PIXEL_STARS.map((star) => (
-        <motion.div
+        <div
           key={star.id}
-          className="absolute"
+          className="star-twinkle absolute"
           style={{
             left: star.left,
             top: star.top,
             width: star.size,
             height: star.size,
-          }}
-          animate={
-            prefersReducedMotion
-              ? { opacity: 0.7 }
-              : { opacity: [0.35, 1, 0.35], scale: [0.85, 1.15, 0.85] }
-          }
-          transition={{
-            duration: star.duration,
-            repeat: Infinity,
-            delay: star.delay,
-            ease: 'easeInOut',
+            animationDuration: star.duration,
+            animationDelay: star.delay,
           }}
         >
           <svg
@@ -446,64 +383,37 @@ export function PixelMeadowScene() {
             <rect x="1" y="0" width="1" height="3" fill={star.color} />
             <rect x="0" y="1" width="3" height="1" fill={star.color} />
           </svg>
-        </motion.div>
+        </div>
       ))}
 
-      {/* Drifting blocky pixel clouds */}
+      {/* Drifting blocky pixel clouds (GPU compositor CSS animation) */}
       {CLOUDS.map((cloud) => (
-        <motion.div
+        <div
           key={cloud.id}
-          className="absolute left-0"
+          className={`absolute left-0 ${cloud.directionClass}`}
           style={{
             top: cloud.top,
             width: cloud.width,
             opacity: cloud.opacity,
+            animationDuration: cloud.duration,
+            animationDelay: cloud.delay,
           }}
-          initial={{ x: prefersReducedMotion ? '25vw' : cloud.startX }}
-          animate={
-            prefersReducedMotion
-              ? { x: cloud.id === 'cloud-2' || cloud.id === 'cloud-5' ? '68vw' : '16vw' }
-              : { x: [cloud.startX, cloud.endX] }
-          }
-          transition={
-            prefersReducedMotion
-              ? undefined
-              : {
-                  duration: cloud.duration,
-                  repeat: Infinity,
-                  ease: 'linear',
-                  delay: cloud.delay,
-                }
-          }
         >
           <PixelCloud variant={cloud.variant} />
-        </motion.div>
+        </div>
       ))}
 
-      {/* Floating pastel balloons */}
+      {/* Floating pastel balloons (GPU compositor CSS animation) */}
       {BALLOONS.map((balloon) => (
-        <motion.div
+        <div
           key={balloon.id}
-          className="absolute"
+          className="balloon-bob absolute"
           style={{
             left: balloon.left,
             top: balloon.top,
             width: Math.round(38 * balloon.scale),
-          }}
-          animate={
-            prefersReducedMotion
-              ? undefined
-              : {
-                  y: [0, -14, 0, 8, 0],
-                  x: [0, balloon.driftX, 0, -balloon.driftX * 0.5, 0],
-                  rotate: [-2.5, 2.5, -2.5],
-                }
-          }
-          transition={{
-            duration: balloon.duration,
-            repeat: Infinity,
-            delay: balloon.delay,
-            ease: 'easeInOut',
+            animationDuration: balloon.duration,
+            animationDelay: balloon.delay,
           }}
         >
           <PixelBalloon
@@ -511,7 +421,7 @@ export function PixelMeadowScene() {
             shade={balloon.shade}
             highlight={balloon.highlight}
           />
-        </motion.div>
+        </div>
       ))}
 
       {/* Horizon hills, layered pixel pine trees & scalloped grass meadow */}
@@ -588,4 +498,4 @@ export function PixelMeadowScene() {
       </svg>
     </div>
   );
-}
+});
