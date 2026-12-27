@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Kantumruy Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Pacifico", cursive;
+  --font-pixel: "Silkscreen", monospace;
+
+  --color-blush: #FFF5F7;
+  --color-blush-soft: #FFE4EC;
+  --color-cream: #FFFDF9;
+  --color-plum: #3D1D2E;
+  --color-rose-muted: #7D5266;
+  --color-berry: #7A2E4D;
+  --color-rose-accent: #EC4899;
+  --color-coral-accent: #F43F5E;
+  --color-pink-pastel: #F9A8D4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FFF5F7;
+    color: #3D1D2E;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: linear-gradient(180deg, #FFF5F7 0%, #FFE4EC 52%, #FFFDF9 100%);
+    background-attachment: fixed;
+    color: #3D1D2E;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.5;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.retro-shadow {
+  box-shadow: 6px 6px 0 #7A2E4D;
+}
+
+/* Shimmer gradient text for Noch SreyPhatt display name */
+@keyframes name-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.name-shimmer {
+  background: linear-gradient(110deg, #EC4899 0%, #F43F5E 32%, #FB7185 52%, #EC4899 78%, #DB2777 100%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: name-shimmer 5.5s ease-in-out infinite;
+}
+
+/* Gentle drifting ambient pastel pink blobs */
+@keyframes blob-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -24px, 0) scale(1.08);
+  }
+}
+
+@keyframes blob-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-32px, 22px, 0) scale(1.06);
+  }
+}
+
+@keyframes blob-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, 26px, 0) scale(0.95);
+  }
+}
+
+.ambient-blob-a {
+  animation: blob-drift-a 16s ease-in-out infinite;
+}
+
+.ambient-blob-b {
+  animation: blob-drift-b 20s ease-in-out infinite;
+}
+
+.ambient-blob-c {
+  animation: blob-drift-c 18s ease-in-out infinite;
+}
+
+/* Smooth upward floating emojis with gentle horizontal sway */
+@keyframes float-up-sway {
+  0% {
+    transform: translate3d(0, 108vh, 0) translateX(0px) rotate(-6deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--emoji-opacity, 0.45);
+  }
+  35% {
+    transform: translate3d(0, 72vh, 0) translateX(var(--sway-x, 18px)) rotate(5deg);
+  }
+  65% {
+    transform: translate3d(0, 34vh, 0) translateX(calc(var(--sway-x, 18px) * -0.8)) rotate(-4deg);
+  }
+  88% {
+    opacity: var(--emoji-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(0, -14vh, 0) translateX(calc(var(--sway-x, 18px) * 0.4)) rotate(6deg);
+    opacity: 0;
+  }
+}
+
+.floating-emoji {
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+  animation-name: float-up-sway;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Tap burst micro-interaction */
+@keyframes tap-pop-up {
+  0% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.45);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(calc(var(--pop-x, 0px) * 0.25), -14px, 0) scale(1.1);
+  }
+  100% {
+    transform: translate(-50%, -50%) translate3d(var(--pop-x, 0px), var(--pop-y, -74px), 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.tap-emoji {
+  position: fixed;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  will-change: transform, opacity;
+  animation: tap-pop-up 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Vinyl record slow spin with play-state control */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 6s linear infinite;
+  animation-play-state: running;
+}
+
+.spin-slow.is-paused {
+  animation-play-state: paused;
+}
+
+/* Gentle trait orbit around spotlight frame */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-spin {
+  animation: orbit-spin 24s linear infinite;
+}
+
+/* Blinking heart cursor for typewriter letter */
+@keyframes heart-blink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.88);
+  }
+}
+
+.heart-blink {
+  animation: heart-blink 1.1s ease-in-out infinite;
+}
+
+/* Pixel meadow cloud drift */
+@keyframes cloud-drift {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+  }
+  100% {
+    transform: translate3d(112vw, 0, 0);
+  }
+}
+
+.cloud-drift {
+  will-change: transform;
+  animation: cloud-drift 42s linear infinite;
+}
+
+/* Gentle floating pastel balloon bob */
+@keyframes balloon-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(2deg);
+  }
+}
+
+.balloon-bob {
+  will-change: transform;
+  animation: balloon-bob 4.8s ease-in-out infinite;
+}
+
+/* Glowing flickering birthday candle flame */
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1) scaleX(1) rotate(-1.2deg);
+  }
+  25% {
+    transform: translateY(-1px) scaleY(1.08) scaleX(0.95) rotate(1.8deg);
+  }
+  50% {
+    transform: translateY(0.4px) scaleY(0.94) scaleX(1.04) rotate(-0.8deg);
+  }
+  75% {
+    transform: translateY(-0.6px) scaleY(1.05) scaleX(0.96) rotate(1.2deg);
+  }
+}
+
+.candle-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flame-flicker 1.75s ease-in-out infinite;
+}
+
+.candle-flame-delay-1 {
+  animation-delay: -0.35s;
+}
+
+.candle-flame-delay-2 {
+  animation-delay: -0.85s;
+}
+
+.candle-flame-delay-3 {
+  animation-delay: -1.25s;
+}
+
+.candle-flame-delay-4 {
+  animation-delay: -0.55s;
+}
+
+/* Soft pulsing prompt hint */
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.03);
+  }
+}
+
+.pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .name-shimmer,
+  .ambient-blob-a,
+  .ambient-blob-b,
+  .ambient-blob-c,
+  .floating-emoji,
+  .tap-emoji,
+  .spin-slow,
+  .orbit-spin,
+  .heart-blink,
+  .cloud-drift,
+  .balloon-bob,
+  .candle-flame,
+  .pulse-soft {
+    animation: none;
+  }
+
+  .floating-emoji {
+    display: none;
+  }
+}
